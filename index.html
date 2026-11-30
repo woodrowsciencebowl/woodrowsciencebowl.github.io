@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Woodrow Wilson Science Bowl</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#e9edf5;--bg:#080d18;--card:#101827;--accent:#d4b36a;--line:#25314a;--mute:#9aa8c2;--serif:"EB Garamond",Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:relative;overflow:hidden;text-align:center;padding:80px 20px 56px;border-bottom:1px solid var(--line)}
+#sky{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+header>div{position:relative}
+.eyebrow{font:600 .75rem var(--mono);letter-spacing:.28em;text-transform:uppercase;color:var(--accent)}
+h1,h2,h3{font-family:var(--serif);font-weight:600}
+h1{margin:14px 0;font-size:clamp(2.6rem,8vw,4.8rem);line-height:1.02}
+.when{margin:8px 0;color:var(--mute)}
+#count{display:flex;justify-content:center;gap:10px;margin-top:28px}
+#count div{min-width:72px;padding:10px 6px;border:1px solid var(--line);background:#0b1322cc}
+#count b{display:block;font:600 1.7rem var(--mono)}
+#count span{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+nav{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;background:#080d18f2;border-bottom:1px solid var(--line)}
+nav a{padding:13px 15px;font:600 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-decoration:none;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current]{color:var(--ink);border-color:var(--accent)}
+main{max-width:900px;margin:auto;padding:36px 18px 60px}
+section[hidden],[hidden]{display:none!important}
+h2{margin:0 0 14px;font-size:2.3rem}
+h3{margin:0 0 8px;font-size:1.45rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);padding:22px;margin-bottom:14px}
+.grid .card{margin:0}
+.sub{border-top:3px solid var(--c);text-align:center;font:600 1.3rem var(--serif)}
+.big{font:600 3rem var(--mono);color:var(--accent);line-height:1.3}
+a{color:#a9c7ff}
+.btn{display:inline-block;margin:4px 8px 4px 0;padding:11px 18px;border:1px solid var(--accent);background:var(--accent);color:#0a0f1c;font:600 .78rem var(--mono);text-decoration:none;cursor:pointer}
+.ghost{background:transparent;color:var(--accent)}
+.soon{background:transparent;border:1px dashed var(--line);color:var(--mute);cursor:default}
+.alert{border-left:3px solid var(--accent)}
+li{margin-bottom:6px}
+button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:11px 14px;background:transparent;border:1px solid var(--line);color:var(--ink);font:inherit;cursor:pointer}
+.opt:hover:enabled{border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.right{border-color:#4cc38a;background:#12382a}
+.wrong{border-color:#e5707a;background:#3a1b22}
+#clock{font:600 3.2rem var(--mono)}
+footer{text-align:center;padding:24px;border-top:1px solid var(--line);color:var(--mute);font:.75rem var(--mono)}
+</style>
+</head>
+<body>
+<header>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div>
+  <span class="eyebrow">Biology · Chemistry · Earth Science · Physics</span>
+  <h1>Woodrow Wilson<br>Science Bowl</h1>
+  <p class="when">Thursday, April 22, 2027 · 6–8 PM Eastern<br>Woodrow Wilson Middle School · Edison, NJ</p>
+  <div id="count" aria-label="Time until the event"></div>
+  </div>
+</header>
+<nav>
+  <a href="#home">Home</a><a href="#format">Format &amp; Rules</a><a href="#register">Register &amp; Pay</a><a href="#practice">Practice</a><a href="#lab">Training Lab</a><a href="#team">Our Team</a>
+</nav>
+<main>
+
+<section id="home">
+  <h2>A test of speed and reasoning</h2>
+  <p>Compete in an individual round and a team round covering four science subjects.</p>
+  <div class="grid">
+    <div class="card sub" style="--c:#2e9e5b">Biology</div>
+    <div class="card sub" style="--c:#8a4fd0">Chemistry</div>
+    <div class="card sub" style="--c:#b5702f">Earth Science</div>
+    <div class="card sub" style="--c:#2677d9">Physics</div>
+  </div>
+  <div class="card">
+    <h3>When &amp; where</h3>
+    <p>Thursday, April 22, 2027, 6:00–8:00 PM Eastern<br>
+    Woodrow Wilson Middle School<br>50 Woodrow Wilson Drive, Edison, NJ 08820</p>
+    <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=50+Woodrow+Wilson+Drive+Edison+NJ+08820">Get directions</a>
+    <a class="btn" href="#register">How to register</a>
+  </div>
+  <div class="card"><h3>Included with your $10</h3>Pizza, snacks, water, a raffle entry, and a chance to win prizes.</div>
+</section>
+
+<section id="format">
+  <h2>Competition format</h2>
+  <div class="grid">
+    <div class="card"><h3>Individual Round</h3><div class="big">65</div>multiple-choice questions in <b>35 minutes</b>. Rapid-fire: about 32 seconds per question.</div>
+    <div class="card"><h3>Team Round</h3><div class="big">30</div>multiple-choice questions in <b>20 minutes</b>. More challenging critical thinking. <b>Your team must split up the questions.</b></div>
+  </div>
+  <div class="card alert">
+    <h3>What to bring</h3>
+    <ul>
+      <li><b>Bring only your Chromebook</b> to compete with.</li>
+      <li><b>No pencils, calculators, or papers.</b></li>
+      <li>You may bring a phone or backpack, but it will be kept in a separate room during the event.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="register">
+  <h2>Register &amp; pay</h2>
+  <div class="card">
+    <h3>1. Fill out the registration form</h3>
+    <ul>
+      <li><b>Teams:</b> one person registers the whole team.</li>
+      <li><b>Individuals:</b> the WWSB Team will pair you with other individuals. Please consider this before registering.</li>
+    </ul>
+    <span class="btn soon">Registration form coming soon</span>
+  </div>
+  <div class="card alert">
+    <h3>2. Pay by Thursday, April 8, 2027</h3>
+    <p><b>$10 per person</b>, due 2 weeks before the contest.</p>
+    <ul>
+      <li>Put your whole team's money in <b>one envelope</b>.</li>
+      <li>Write your <b>team name and all members' names</b> on it.</li>
+      <li>Give it to a WWSB officer or <b>Ms. Islam in Room 220</b>.</li>
+      <li><b>Individuals:</b> put only your own money in your envelope.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Not a Woodrow Wilson student?</h3>
+    <p>Email one of the WWSB officers about paying by PayPal. <b>PayPal details aren't available yet.</b> They will be posted on Google Classroom, so keep checking for updates.</p>
+  </div>
+  <div class="card">
+    <h3>3. Join the Google Classroom</h3>
+    <p>All updates will be posted there.</p>
+    <a class="btn" target="_blank" rel="noopener" href="https://classroom.google.com/c/NzU1Njk4MTM5NTM5?cjc=avezwsw">Open Google Classroom</a>
+  </div>
+</section>
+
+<section id="practice">
+  <h2>Practice resources</h2>
+  <p>These are outside practice materials, not WWSB questions. Their rules and question styles can differ from ours (WWSB is all multiple choice), so use them to build science knowledge. Skip topics outside our four subjects.</p>
+  <div class="card">
+    <h3>Start here: National Science Bowl middle school sample questions</h3>
+    <p>Many sets of past sample rounds from the U.S. Department of Energy.</p>
+    <a class="btn" target="_blank" rel="noopener" href="https://science.osti.gov/wdts/nsb/Regional-Competitions/Resources/MS-Sample-Questions">All sample sets</a>
+    <ul>
+      <li><a target="_blank" rel="noopener" href="https://science.osti.gov/-/media/wdts/nsb/pdf/MS-Sample-Questions/Sample-Rounds/rr2_for_web.pdf">Sample round robin: Round 2 (PDF)</a></li>
+      <li><a target="_blank" rel="noopener" href="https://science.osti.gov/-/media/wdts/nsb/pdf/MS-Sample-Questions/Sample-Rounds/rr5_for_web.pdf">Sample round robin: Round 5 (PDF)</a></li>
+      <li><a target="_blank" rel="noopener" href="https://science.osti.gov/-/media/wdts/nsb/pdf/MS-Sample-Questions/Sample-Rounds/de1_for_web.pdf">Sample double elimination: Round 1 (PDF)</a></li>
+    </ul>
+  </div>
+  <div class="card"><h3><a target="_blank" rel="noopener" href="https://www.khanacademy.org/science">Khan Academy Science</a></h3>Free lessons and exercises, including middle school biology, chemistry, physics, and Earth and space science.</div>
+  <div class="card"><h3><a target="_blank" rel="noopener" href="https://phet.colorado.edu">PhET Simulations</a></h3>Free interactive science simulations from the University of Colorado Boulder.</div>
+  <div class="card">
+    <h3>Study tips</h3>
+    <ul>
+      <li>Time yourself: aim for about 30 seconds per question for the individual round.</li>
+      <li>Write down what you miss and review it a few days later.</li>
+      <li>With your team, decide who takes which subjects and practice splitting questions.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="lab">
+  <h2>Training Lab</h2>
+  <div class="card">
+    <h3>Round pace trainer</h3>
+    <p>Work from any practice set. Press <b>Next question</b> each time you finish one to see if you're on pace.</p>
+    <button class="btn" data-r="65,35">Start individual: 65 in 35:00</button><button class="btn ghost" data-r="30,20">Start team: 30 in 20:00</button>
+    <div id="run" hidden><div id="clock" role="timer"></div><p id="pace" aria-live="polite"></p><button class="btn" id="next">Next question</button><button class="btn ghost" id="stop">Reset</button></div>
+  </div>
+  <div class="card">
+    <h3>Warm-up: 8 questions</h3>
+    <p>Unofficial practice questions. These are not contest questions.</p>
+    <div id="quiz" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="team">
+  <h2>Our team</h2>
+  <div class="grid">
+    <div class="card"><h3>Pranav Venkataraman</h3>President &amp; Co-Founder</div>
+    <div class="card"><h3>Panshul Kadam</h3>Vice President &amp; Co-Founder</div>
+    <div class="card"><h3>Artham Juvariwala</h3>Vice President &amp; Co-Founder</div>
+  </div>
+  <div class="card">Questions? Contact one of us, or check the <a target="_blank" rel="noopener" href="https://classroom.google.com/c/NzU1Njk4MTM5NTM5?cjc=avezwsw">Google Classroom</a>.</div>
+</section>
+</main>
+<footer>Woodrow Wilson Science Bowl · Practice links lead to outside websites.</footer>
+<script>
+var secs=[].slice.call(document.querySelectorAll('section'));
+function show(){
+  var id=location.hash.slice(1);
+  if(!secs.some(function(s){return s.id===id}))id='home';
+  secs.forEach(function(s){s.hidden=s.id!==id});
+  document.querySelectorAll('nav a').forEach(function(a){
+    if(a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  });
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',show);show();
+
+// countdown (April 22, 2027, 6 PM Eastern Daylight Time)
+var start=Date.parse('2027-04-22T18:00:00-04:00'),end=start+72e5,cd=document.getElementById('count');
+function tick(){var n=Date.now(),d=start-n;
+ if(d<=0){cd.innerHTML='<div><b>'+(n<end?'Live now':'Event concluded')+'</b></div>';return}
+ var v=[d/864e5,d/36e5%24,d/6e4%60,d/1e3%60];
+ cd.innerHTML=['Days','Hours','Min','Sec'].map(function(l,i){return '<div><b>'+Math.floor(v[i])+'</b><span>'+l+'</span></div>'}).join('')}
+tick();setInterval(tick,1000);
+
+// constellation header
+(function(){var c=document.getElementById('sky'),x=c.getContext('2d'),w,h,p=[],still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function size(){w=c.width=c.offsetWidth;h=c.height=c.offsetHeight;p=[];for(var i=0;i<Math.min(90,w/13);i++)p.push([Math.random()*w,Math.random()*h,(Math.random()-.5)*.3,(Math.random()-.5)*.3])}
+ function draw(){x.clearRect(0,0,w,h);p.forEach(function(a,i){a[0]=(a[0]+a[2]+w)%w;a[1]=(a[1]+a[3]+h)%h;x.fillStyle='#d4b36a';x.fillRect(a[0],a[1],2,2);
+  for(var j=i+1;j<p.length;j++){var b=p[j],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d<110){x.strokeStyle='rgba(150,175,230,'+(1-d/110)*.4+')';x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()}}});
+  if(!still)requestAnimationFrame(draw)}
+ addEventListener('resize',function(){size();if(still)draw()});size();draw()})();
+
+// pace trainer
+var timer,total,len,t0,done,$=function(i){return document.getElementById(i)};
+function fmt(s){return Math.floor(s/60)+':'+('0'+Math.floor(s%60)).slice(-2)}
+function upd(){var el=(Date.now()-t0)/1000,left=Math.max(0,len-el);$('clock').textContent=fmt(Math.ceil(left));
+ var diff=done-Math.min(total,Math.floor(el/len*total));
+ $('pace').textContent=done+' of '+total+' done. '+(done>=total?'Finished!':!left?'Time is up.':diff<0?(-diff)+' behind pace.':diff>0?diff+' ahead of pace.':'On pace.');
+ if(!left||done>=total){clearInterval(timer);$('next').hidden=true}}
+function halt(){clearInterval(timer);$('run').hidden=true}
+document.querySelectorAll('[data-r]').forEach(function(b){b.onclick=function(){halt();var r=b.dataset.r.split(',');total=+r[0];len=r[1]*60;done=0;t0=Date.now();$('run').hidden=false;$('next').hidden=false;upd();timer=setInterval(upd,250)}});
+$('next').onclick=function(){done++;upd()};$('stop').onclick=halt;
+
+// warm-up quiz: [subject, question, options, answer index, explanation]
+var Q=[
+['Biology','Which organelle is the main site of ATP production by cellular respiration in animal cells?',['Ribosome','Mitochondrion','Golgi apparatus','Lysosome'],1,'Most ATP from cellular respiration is made in mitochondria.'],
+['Chemistry','A neutral atom has atomic number 11 and mass number 23. How many neutrons does it have?',['11','23','12','34'],2,'Neutrons = 23 − 11 = 12.'],
+['Earth Science','At which type of plate boundary is new oceanic crust typically formed?',['Divergent','Convergent','Transform','Passive margin'],0,'Magma rises where plates move apart, such as at mid-ocean ridges.'],
+['Physics','A 4 kg object has a net force of 12 N on it. What is its acceleration?',['48 m/s²','8 m/s²','0.33 m/s²','3 m/s²'],3,'a = F ÷ m = 12 ÷ 4 = 3 m/s².'],
+['Biology','In pea plants, two heterozygous (Tt) parents are crossed. T is fully dominant. What fraction of offspring is expected to show the recessive trait?',['1/2','1/4','3/4','0'],1,'Only tt shows the recessive trait: 1 of 4 outcomes.'],
+['Chemistry','What is the pH of a neutral water solution at 25 °C?',['0','1','7','14'],2,'At 25 °C, neutral water has a pH of 7.'],
+['Earth Science','Which layer of the atmosphere contains most of the ozone layer?',['Stratosphere','Troposphere','Mesosphere','Thermosphere'],0,'The ozone layer lies mainly in the stratosphere.'],
+['Physics','A car travels 150 m in 6 s at constant speed. What is its speed?',['900 m/s','20 m/s','25 m/s','30 m/s'],2,'150 ÷ 6 = 25 m/s.']];
+var qi=0,score=0;
+function el(tag,text,cls){var e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}
+function ask(){var box=$('quiz');box.textContent='';
+ if(qi>=Q.length){box.append(el('p','Score: '+score+' / '+Q.length));var r=el('button','Try again','btn');r.onclick=function(){qi=score=0;ask()};box.append(r);return}
+ var q=Q[qi],opts=[];box.append(el('div',(qi+1)+' / '+Q.length+' · '+q[0],'eyebrow'),el('p',q[1]));
+ q[2].forEach(function(o,i){var b=el('button',o,'opt');opts.push(b);box.append(b);b.onclick=function(){
+  opts.forEach(function(z){z.disabled=true});opts[q[3]].classList.add('right');if(i===q[3])score++;else b.classList.add('wrong');
+  var n=el('button',qi===Q.length-1?'See score':'Continue','btn');n.onclick=function(){qi++;ask()};
+  box.append(el('p',(i===q[3]?'Correct. ':'Not quite. ')+q[4]),n)}})}
+ask();
+</script>
+</body>
+</html>
